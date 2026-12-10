@@ -1,3 +1,19 @@
+# Price’s prime exponent conjecture for OEIS A228558
+
+## Original statement
+
+For every natural number $k$, if $21 \mid 17^k+4^k$ and the quotient $\frac{17^k+4^k}{21}$ is prime, then $k$ is prime.
+
+## Source or original work
+
+Robert Price, The On-Line Encyclopedia of Integer Sequences, A228558 (price2013a228558), first comment. The AUTHOR field dates the entry to August 25, 2013.
+
+## Definitions and assumptions
+
+The divisibility hypothesis requires an exact integer quotient. OEIS A228558 lists the exponents $k$ satisfying these two hypotheses.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)

@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $k$, if $21 \\mid 17^k+4^k$ and the quotient $\\frac{17^k+4^k}{21}$ is prime, then $k$ is prime.",
+      "id": "universal-prime-exponent",
+      "lean_fragment": "  ∀ k : ℕ, 21 ∣ 17 ^ k + 4 ^ k →\n    Nat.Prime ((17 ^ k + 4 ^ k) / 21) → Nat.Prime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The divisibility hypothesis requires an exact integer quotient. OEIS A228558 lists the exponents $k$ satisfying these two hypotheses.",
+      "id": "exact-quotient-membership",
+      "lean_fragment": "21 ∣ 17 ^ k + 4 ^ k →\n    Nat.Prime ((17 ^ k + 4 ^ k) / 21)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54aaf5a58b193c2afc2df84ab8cbbe47be2e05d8",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete conjecture as a universal implication over natural exponents, with divisibility ensuring exact division and primality of the quotient implying primality of the exponent.",
+      "credit": "Robert Price, OEIS A228558, first COMMENTS line and NAME, entry dated August 25, 2013. The complete implication is proved by TrureTuring’s result_a228558 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b, lines 111–120.",
+      "motivation": "OEIS A228558 collects exponents producing prime exact quotients. The conjecture would constrain the search to prime exponents.",
+      "statement": "For every natural number $k$, if $21 \\mid 17^k+4^k$ and the quotient $\\frac{17^k+4^k}{21}$ is prime, then $k$ is prime.",
+      "title": "Price’s prime exponent conjecture for OEIS A228558"
+    },
+    "zh": {
+      "contribution": "将完整猜想形式化为关于所有自然数指数的蕴含，明确要求整除以保证精确相除，并由商为素数推出指数为素数。",
+      "credit": "原猜想出自 Robert Price 的 OEIS A228558 名称栏及评论栏首条，作者栏日期为 2013 年 8 月 25 日。TrureTuring 固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中的 result_a228558（第 111 至 120 行）证明该完整蕴含。",
+      "motivation": "OEIS A228558 收录使指定商为整数素数的指数。该猜想将寻找这些指数的范围限制为素数。",
+      "statement": "对每个自然数 $k$，若 $21 \\mid 17^k+4^k$ 且商 $\\frac{17^k+4^k}{21}$ 是素数，则 $k$ 是素数。",
+      "title": "Price 的 OEIS A228558 素数指数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-162941-F6A9-oeis-a228558-price-seventeen-four-prime-exponent",
+  "review_scope": {
+    "boundary_cases": "At k equal to zero the numerator is 2 and fails divisibility by 21. At k equal to one the quotient is 1 and fails primality. The natural-number domain therefore includes both boundary exponents faithfully.",
+    "correspondence": {
+      "conclusion": "For every member of the source sequence, the natural exponent itself is prime. Nat.Prime k expresses precisely that conclusion.",
+      "correspondence": "The exact-divisibility condition implements integer quotient semantics, while the two implications in the Lean target encode the universal membership-to-primality direction. Both language versions have the same four statement formulas.",
+      "definitions": "The sequence terms are natural exponents k whose specified quotient is an integer prime. Lean expresses this membership using natural divisibility and Nat.Prime on the exact natural quotient.",
+      "hypotheses": "The numerator is the sum of powers with bases 17 and 4 and common exponent k. Divisibility by 21 and primality of the quotient are the two premises, identical in both languages and Lean.",
+      "reviewer": "site-review-H5fy8nKeZRtsob3MOdwHZm2_8IB52HJH-FQmxoExzz8",
+      "scope": "The complete A228558 prime-exponent conjecture is represented. A231329 has its own conjecture and fixed theorem. The numerical lower bounds for the ninth and fifth terms, respectively, are separate assertions.",
+      "source_statement": "A228558 archived HTML line 131 defines the exponents and line 200 states “Conjecture: All terms are prime.” The frozen README states their full universal implication."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses natural powers, addition, divisibility, division and Nat.Prime. The separate proof submission imports the fixed TrureTuring module and applies result_a228558 directly.",
+    "domains": "Every k belongs to ℕ. The quotient is a natural number when the positive denominator 21 divides the numerator. Nat.Prime expresses ordinary natural-number primality.",
+    "nonvacuity": "A228558 lists 13 as its first term in archived HTML line 148. The fixed dossier lines 105–107 also records 13 among exponents producing prime exact quotients. Thus the premises have documented instances.",
+    "preparer": "site-publication-54aaf5a58b193c2afc2df84ab8cbbe47be2e05d8",
+    "reviewer": "site-review-H5fy8nKeZRtsob3MOdwHZm2_8IB52HJH-FQmxoExzz8",
+    "source_sha256": "5b3256a462d2aa678fcc8c265c3ce6ad643889cc78ed931fba7819c0cd78da46",
+    "target_digest": "74096a64f4f9ecb693b517f5bc0ac6729a4cc5222a1c389e2466b5eb66da7ceb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Price"
+    ],
+    "locator": "A228558, first line of COMMENTS, “Conjecture: All terms are prime.” NAME defines the sequence. The archived HTML has these passages at lines 200 and 131, respectively, and the AUTHOR field at line 334.",
+    "path": "README.md",
+    "prior_credit": "Robert Price stated the conjecture in OEIS A228558. TrureTuring’s theorem D5.S3.Arith.Congruence.PricePrimeQuotientExponent.result_a228558 at commit 5c944556f920f3b2806b458e82866ad0544e7b5b proves the full implication.",
+    "revision": "54aaf5a58b193c2afc2df84ab8cbbe47be2e05d8",
+    "sha256": "5b3256a462d2aa678fcc8c265c3ce6ad643889cc78ed931fba7819c0cd78da46"
+  },
+  "source_digest": "5b3256a462d2aa678fcc8c265c3ce6ad643889cc78ed931fba7819c0cd78da46",
+  "sources": {
+    "README.md": {
+      "sha256": "5b3256a462d2aa678fcc8c265c3ce6ad643889cc78ed931fba7819c0cd78da46"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 21 ∣ 17 ^ k + 4 ^ k →\n    Nat.Prime ((17 ^ k + 4 ^ k) / 21) → Nat.Prime k\n",
+    "state": "preparing",
+    "target_digest": "74096a64f4f9ecb693b517f5bc0ac6729a4cc5222a1c389e2466b5eb66da7ceb"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero exponent gives numerator 2 and fails the divisibility requirement. The unit exponent gives quotient 1 and fails the prime-quotient requirement. Neither adds an extraneous sequence term.",
+      "clause": "universal-prime-exponent",
+      "conclusion": "Lean concludes Nat.Prime k, the same prime-exponent property asserted of every term in Price’s first comment. The implication has the source direction.",
+      "definitions": "A228558 names the natural exponents for which the quotient of the sum of the two powers by 21 is prime. Both numerator powers have exponent k, and the divisibility premise makes Nat.div exact.",
+      "dependencies": "The proposition relies on Mathlib’s standard natural arithmetic and Nat.Prime. The solution invokes the fixed upstream theorem result_a228558 with all premises aligned.",
+      "hypotheses": "The first antecedent requires 21 to divide the sum and the second requires that exact quotient to be prime. Both premises are displayed explicitly in English and Chinese.",
+      "nonvacuity": "The archived data line 148 lists 13 as a sequence element, and dossier line 105–106 records its exact prime quotient among the checked instances. Membership is therefore meaningful.",
+      "quantifiers": "The source says all terms, so every natural exponent satisfying the sequence definition is included. The README says every natural number and Lean binds ∀ k : ℕ.",
+      "scope_and_credit": "Price’s A228558 first comment is the original conjecture, with entry date August 25, 2013. TrureTuring’s fixed result_a228558 proves the complete implication. The ninth-term bound and the A231329 conjecture are separate assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is the fixed positive integer 21. Zero fails exact divisibility, and exponent one gives the nonprime quotient 1, consistent with the published sequence membership.",
+      "clause": "exact-quotient-membership",
+      "conclusion": "The membership premises occur together before the prime-exponent conclusion Nat.Prime k, so the formal membership implication covers exactly the conjectured property.",
+      "definitions": "The NAME line defines the sequence through primality of an exact quotient. The explicit divisibility antecedent ensures that the Lean natural-number division represents that quotient.",
+      "dependencies": "Both membership premises use Mathlib natural arithmetic and Nat.Prime. Divisibility guarantees exact quotient semantics before the primality condition is used.",
+      "hypotheses": "The required denominator is 21, the numerator is the sum of 17 to exponent k and 4 to exponent k, and the exact quotient must satisfy Nat.Prime.",
+      "nonvacuity": "The entry’s first listed exponent 13 satisfies the recorded sequence membership, as also reported in the dossier’s bounded exact-integer evidence.",
+      "quantifiers": "The definition of sequence membership applies to each natural exponent in the enclosing universal quantifier. It imposes no finite exponent cutoff.",
+      "scope_and_credit": "The membership definition comes from Robert Price’s A228558 NAME, archived HTML line 131. The tested premises match the fixed proof declaration at lines 111–114, credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c4a05a82115a196d461edc9b0ad9f367078899e9560be5c3e64200429bb4b99",
+  "repository": "lean4human/L4H-20261210-162941-F6A9-oeis-a228558-price-seventeen-four-prime-exponent",
+  "reviewer_operation": "site-review-H5fy8nKeZRtsob3MOdwHZm2_8IB52HJH-FQmxoExzz8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the archived A228558 NAME (HTML line 131), sequence terms (line 148), COMMENTS (lines 200 and 202), OFFSET, program fields, and AUTHOR (line 334). The first comment quantifies over all exponents satisfying the definition and concludes they are prime. The entire implication and its membership premises appear in the frozen README, both decoded translations and the frozen Lean proposition. The independent ninth-term bound and the separate A231329 entry remain separately recorded. The fixed result_a228558 statement at lines 111–114 has exactly the same universally bound exponent, hypotheses and conclusion.",
+  "source_digest": "5b3256a462d2aa678fcc8c265c3ce6ad643889cc78ed931fba7819c0cd78da46",
+  "target_id": "proposition"
+}
